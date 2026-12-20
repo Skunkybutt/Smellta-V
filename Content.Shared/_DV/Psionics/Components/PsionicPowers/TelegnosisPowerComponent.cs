@@ -20,4 +20,21 @@ public sealed partial class TelegnosisPowerComponent : BasePsionicPowerComponent
     /// </summary>
     [DataField]
     public EntProtoId Prototype = "MobObserverTelegnostic";
+
+    [DataField]
+    public damageSpecifier SoulDamage  = new() //Base damage that will be applied to the user while telegnosis is active
+    { 
+        DamageDict = new() {
+            { "Soul", 5 }
+        }
+    };
+
+    [DataField]
+    public TimeSpan NextDamageTime = TimeSpan.Zero;
+
+    [DataField]
+    public TimeSpan DamageInterval = TimeSpan.FromSeconds(5); //User will be damaged every 5 seconds
+
+    [DataField]
+    public float DamageMultiplier = 0.5f; //Multuiplier for soul damage based on distance of projection from user, will be (0.5 * Distance) * SoulDamage 
 }
