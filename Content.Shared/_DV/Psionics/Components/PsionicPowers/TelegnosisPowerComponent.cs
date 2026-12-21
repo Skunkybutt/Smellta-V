@@ -1,4 +1,6 @@
 using Content.Shared._DV.Psionics.Systems.PsionicPowers;
+using Content.Shared.Damage;
+using Content.Shared.Damage.Systems;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 
@@ -22,10 +24,10 @@ public sealed partial class TelegnosisPowerComponent : BasePsionicPowerComponent
     public EntProtoId Prototype = "MobObserverTelegnostic";
 
     [DataField]
-    public damageSpecifier SoulDamage  = new() //Base damage that will be applied to the user while telegnosis is active
+    public DamageSpecifier BaseDamage  = new() //Base damage that will be applied to the user while telegnosis is active
     { 
         DamageDict = new() {
-            { "Soul", 5 }
+            { "Soul", 2.5 }
         }
     };
 
@@ -33,7 +35,7 @@ public sealed partial class TelegnosisPowerComponent : BasePsionicPowerComponent
     public TimeSpan NextDamageTime = TimeSpan.Zero;
 
     [DataField]
-    public TimeSpan DamageInterval = TimeSpan.FromSeconds(5); //User will be damaged every 5 seconds
+    public TimeSpan DamageInterval = TimeSpan.FromSeconds(10); //User will be damaged every 10 seconds
 
     [DataField]
     public float DamageMultiplier = 0.5f; //Multuiplier for soul damage based on distance of projection from user, will be (0.5 * Distance) * SoulDamage 
